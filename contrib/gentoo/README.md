@@ -58,8 +58,8 @@ have:
 ```sh
 # package.accept_keywords: it's a live ebuild
 =sys-process/cronie-1.7.2_p9999 **
-# package.mask: cronie-rs ports exactly 1.7.2, so nothing newer may replace it
->sys-process/cronie-1.7.2_p9999
+# package.mask: only cronie-rs's ebuild; Gentoo's C releases never replace it
+sys-process/cronie::gentoo
 ```
 
 ## Before switching: a binary package of the C cronie
@@ -92,6 +92,7 @@ read as they are. cronie-rs uses the same file formats.
 ## Going back
 
 ```sh
+rm /etc/portage/package.mask/cronie                  # let Gentoo's C release in again
 emerge -1 --usepkgonly =sys-process/cronie-1.7.2-r1   # or without --usepkgonly, to build it
 rc-service cronie restart
 ```

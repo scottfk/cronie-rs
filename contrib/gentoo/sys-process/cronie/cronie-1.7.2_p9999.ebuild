@@ -2,15 +2,16 @@
 # Distributed under the terms of the GNU General Public License v2
 # 20261111 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261115 - Fetch from GitHub; the repo moved off Codeberg - Claude - scottfk
+# 20261208 - Pin by masking sys-process/cronie::gentoo instead of a version - Claude - scottfk
 
 # cronie 1.7.2 with its programs (crond, crontab, cronnext, anacron) from
 # cronie-rs (a strict-compatibility Rust port, built live from git).
 # Upstream's release is built and installed exactly as
 # sys-process/cronie-1.7.2-r1 does it, which supplies the configuration,
 # init script, PAM file, man pages and directories; then each program is
-# replaced by cronie-rs's, with the same path, owner and mode.  Pin the
-# release with a package.mask of >sys-process/cronie-1.7.2_p9999:
-# cronie-rs ports exactly 1.7.2.
+# replaced by cronie-rs's, with the same path, owner and mode.
+# cronie-rs ports exactly 1.7.2; keep Gentoo's builds out with a
+# package.mask of sys-process/cronie::gentoo (remove it to go back to C).
 
 EAPI=8
 
@@ -161,5 +162,6 @@ pkg_postinst() {
 	elog "cronie's programs are now cronie-rs's (crond, crontab, cronnext, anacron)."
 	elog "Its known differences from C are in ${EROOT}/usr/share/doc/${PF}/cronie-rs/QUIRKS.md*."
 	elog "The running daemon is still the old one: rc-service cronie restart"
-	elog "To go back, emerge the C release: emerge -1 =sys-process/cronie-${CRONIE_PV}-r1"
+	elog "To go back, remove any package.mask of sys-process/cronie::gentoo and"
+	elog "emerge the C release: emerge -1 =sys-process/cronie-${CRONIE_PV}-r1"
 }
