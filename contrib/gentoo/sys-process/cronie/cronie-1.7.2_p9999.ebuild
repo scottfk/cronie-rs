@@ -3,6 +3,7 @@
 # 20261111 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261115 - Fetch from GitHub; the repo moved off Codeberg - Claude - scottfk
 # 20261208 - Pin by masking sys-process/cronie::gentoo instead of a version - Claude - scottfk
+# 20261211 - Drop unused flag-o-matic inherit; DESCRIPTION under 80 chars - Claude - scottfk
 
 # cronie 1.7.2 with its programs (crond, crontab, cronnext, anacron) from
 # cronie-rs (a strict-compatibility Rust port, built live from git).
@@ -23,9 +24,9 @@ RUST_MIN_VER="1.88.0"
 # cronie supports /etc/crontab
 CRON_SYSTEM_CRONTAB="yes"
 
-inherit cargo cron flag-o-matic git-r3 pam systemd
+inherit cargo cron git-r3 pam systemd
 
-DESCRIPTION="Cronie is a standard UNIX daemon cron based on the original vixie-cron (cronie-rs programs)"
+DESCRIPTION="Standard UNIX cron daemon based on vixie-cron (cronie-rs programs)"
 HOMEPAGE="https://github.com/scottfk/cronie-rs https://github.com/cronie-crond/cronie"
 EGIT_REPO_URI="https://github.com/scottfk/cronie-rs.git"
 SRC_URI="
